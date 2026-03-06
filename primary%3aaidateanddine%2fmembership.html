@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Subscription</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Choose Subscription</h1>
+
+<div class="card">
+<h2>$5 Per Day</h2>
+<button onclick="showPay('5','usdt')">Pay with USDT</button>
+<button onclick="showPay('5','btc')">Pay with BTC</button>
+</div>
+
+<div class="card">
+<h2>$29 Per Week</h2>
+<button onclick="showPay('29','usdt')">Pay with USDT</button>
+<button onclick="showPay('29','btc')">Pay with BTC</button>
+</div>
+
+<div id="paymentBox" style="display:none">
+
+<p>Send payment to wallet:</p>
+
+<b id="walletAddress"></b>
+
+<br><br>
+
+<input id="txid" placeholder="Enter Transaction Hash">
+
+<br><br>
+
+<button onclick="verify()">Verify Payment</button>
+
+</div>
+
+<script>
+
+let amount=0
+let coin=""
+
+let usdtWallet="TU5CN7YGrJ6JFAJR8cLnH9xLEzKWwwNxJj"
+let btcWallet="bc1q8j29ezwsc8zvw2607pf0j7rrvme6yxrfjend0u"
+
+function showPay(a,c){
+
+amount=a
+coin=c
+
+document.getElementById("paymentBox").style.display="block"
+
+if(c=="usdt"){
+document.getElementById("walletAddress").innerText=usdtWallet
+}
+
+if(c=="btc"){
+document.getElementById("walletAddress").innerText=btcWallet
+}
+
+}
+
+async function verify(){
+
+let tx=document.getElementById("txid").value
+
+let res=await fetch("https://aidateanddine.com/verify",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+txid:tx,
+amount:amount,
+coin:coin
+
+})
+
+})
+
+let data=await res.json()
+
+if(data.status=="success"){
+
+localStorage.setItem("premium","yes")
+
+alert("Payment confirmed")
+
+window.location="dashboard.html"
+
+}
+
+else{
+
+alert("Payment not verified")
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

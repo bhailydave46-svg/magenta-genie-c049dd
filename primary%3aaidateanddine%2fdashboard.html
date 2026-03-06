@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Welcome</h1>
+
+<p id="username"></p>
+
+<h3>AI Friends</h3>
+
+<a href="chat.html?bot=Emma"><button>Emma</button></a>
+<a href="chat.html?bot=Luna"><button>Luna</button></a>
+
+<script>
+
+let user=localStorage.getItem("user")
+
+document.getElementById("username").innerText="Hello "+user
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input id="email" placeholder="Email"><br><br>
+<input id="password" type="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<script>
+
+function login(){
+
+let email=document.getElementById("email").value
+let pass=document.getElementById("password").value
+
+if(!email.includes("@") || pass.length<4){
+
+alert("Invalid login")
+
+return
+
+}
+
+localStorage.setItem("user",email)
+
+window.location="dashboard.html"
+
+}
+
+</script>
+
+</body>
+</html>

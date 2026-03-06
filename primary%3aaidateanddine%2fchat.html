@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 id="title"></h2>
+
+<div id="chatbox"></div>
+
+<input id="msg" placeholder="Type message">
+<button onclick="send()">Send</button>
+
+<script>
+
+let freeLimit=5
+let count=localStorage.getItem("msgcount") || 0
+let premium=localStorage.getItem("premium")
+
+let params=new URLSearchParams(location.search)
+let bot=params.get("bot")
+
+document.getElementById("title").innerText="Chat with "+bot
+
+document.getElementById("chatbox").innerHTML+="<p>"+bot+": Hello nice to meet you</p>"
+
+function send(){
+
+let msg=document.getElementById("msg").value
+
+if(!/^[A-Za-z0-9 .,!?]+$/.test(msg)){
+
+alert("English only")
+
+return
+
+}
+
+if(msg.includes("@") || msg.includes("insta") || msg.includes("whatsapp")){
+
+alert("Sharing contacts not allowed")
+
+return
+
+}
+
+if(count>=freeLimit && premium!="yes"){
+
+window.location="membership.html"
+return
+
+}
+
+count++
+
+localStorage.setItem("msgcount",count)
+
+document.getElementById("chatbox").innerHTML+="<p>You: "+msg+"</p>"
+
+document.getElementById("msg").value=""
+
+}
+
+</script>
+
+</body>
+</html>
